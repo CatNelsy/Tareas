@@ -1,88 +1,73 @@
-# Proyecto de Conjuntos (Python Backend + Frontend Web)
+# React + TypeScript + Vite
 
-Aplicacion sencilla y presentable para simular operaciones entre conjuntos:
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-- Union
-- Interseccion
-- Diferencia
-- Diferencia simetrica
-- Subconjunto
-- Superconjunto
+Currently, two official plugins are available:
 
-## Estructura
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- `backend/`: API en Python con Flask
-- `frontend/`: interfaz web en HTML, CSS y JavaScript
-- `02_conjuntos.py`: archivo base original
+## React Compiler
 
-## Arquitectura (diagrama ASCII)
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```text
-Usuario
-  |
-  v
-Navegador (frontend/index.html + app.js)
-  | 1) Ingresa A y B, clic en "Calcular"
-  | 2) POST /api/conjuntos/operaciones (JSON)
-  v
-Backend Flask (backend/app/main.py)
-  | 3) Valida entrada y normaliza datos
-  | 4) Llama al servicio
-  v
-Servicio (backend/app/services/operaciones.py)
-  | 5) Crea Conjunto A y Conjunto B
-  | 6) Ejecuta operaciones
-  v
-Modelo (backend/app/models/conjunto.py)
-  | 7) union, interseccion, diferencia,
-  |    diferencia simetrica, subconjunto, superconjunto
-  v
-Servicio
-  | 8) Arma diccionario con resultados
-  v
-Backend Flask
-  | 9) Responde JSON al frontend
-  v
-Navegador
-  | 10) Muestra resultados en pantalla
-  v
-Usuario
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-Flujo de archivos:
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-`frontend/app.js` -> `backend/app/main.py` -> `backend/app/services/operaciones.py` -> `backend/app/models/conjunto.py` -> `frontend/app.js`
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Requisitos
-
-- Python 3.10 o superior
-
-## Ejecutar Backend
-
-1. Abre terminal en `backend/`
-2. Crea y activa entorno virtual (opcional)
-3. Instala dependencias:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Ejecuta servidor:
-
-   ```bash
-   python -m app.main
-   ```
-
-API disponible en `http://127.0.0.1:5000`
-
-## Ejecutar Frontend
-
-Puedes abrir `frontend/index.html` directamente en el navegador.
-
-Recomendado: usar servidor local para evitar restricciones del navegador:
-
-```bash
-python -m http.server 5500
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-
-Luego entra a: `http://127.0.0.1:5500/frontend/`
